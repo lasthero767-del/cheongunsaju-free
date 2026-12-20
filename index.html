@@ -456,10 +456,11 @@
                 <p class="err" role="alert"></p>
               </div>
 
-              <!-- 연락처 -->
+              <!-- 이메일 주소 (답변 수신) -->
               <div class="field" data-field="contact">
-                <label class="field-label" for="fContact">답변 받을 이메일 또는 휴대폰 번호 <span class="req" aria-hidden="true">*</span></label>
-                <input class="input" id="fContact" name="fContact" type="text" maxlength="60" placeholder="예: abc@naver.com 또는 010-1234-5678" autocapitalize="off" autocorrect="off" spellcheck="false" required>
+                <label class="field-label" for="fContact">답변 받으실 이메일 주소 <span class="req" aria-hidden="true">*</span></label>
+                <input class="input" id="fContact" name="fContact" type="email" maxlength="60" placeholder="예: example@naver.com" autocomplete="email" inputmode="email" autocapitalize="off" autocorrect="off" spellcheck="false" required>
+                <p class="field-help">※ 정확한 사주 답변은 입력하신 이메일로 발송됩니다.</p>
                 <p class="err" role="alert"></p>
               </div>
 
@@ -515,7 +516,7 @@
     <p class="done-sub">순차적으로 정성껏 답변 보내드릴게요.</p>
     <p class="done-note">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg>
-      답변은 입력하신 이메일 또는 휴대폰 번호로 순차 발송됩니다.
+      답변은 입력하신 이메일 주소로 순차 발송됩니다.
     </p>
 
     <div class="ornament" aria-hidden="true"><i></i></div>
@@ -690,11 +691,7 @@
   });
 
   /* ── 유효성 검사 ── */
-  function isValidEmail(v){ return /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(v); }
-  function isValidPhone(v){
-    var d = v.replace(/[\s\-().]/g, '');
-    return /^(?:\+?82)?0?1[016789]\d{7,8}$/.test(d) || /^0\d{8,10}$/.test(d);
-  }
+  function isValidEmail(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); }
 
   function collectAndValidate(){
     clearAllErrors();
@@ -721,9 +718,9 @@
     else if (time.length > 40) add('time', '태어난 시간은 40자 이내로 입력해 주세요.');
 
     var contact = $('#fContact').value.trim();
-    if (!contact) add('contact', '답변 받을 이메일 또는 휴대폰 번호를 입력해 주세요.');
-    else if (!isValidEmail(contact) && !isValidPhone(contact))
-      add('contact', '이메일 또는 휴대폰 번호 형식을 확인해 주세요.');
+    if (!contact) add('contact', '답변 받으실 이메일 주소를 입력해 주세요.');
+    else if (!isValidEmail(contact))
+      add('contact', '올바른 이메일 주소를 입력해 주세요. (답변이 이메일로 발송됩니다)');
 
     var q1 = $('#fQ1').value.trim();
     if (!q1) add('q1', '가장 궁금한 질문 ①을 입력해 주세요.');
